@@ -1,0 +1,128 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #f0f7ff 0%, #fff 100%);
+  padding: 0 40rpx;
+}
+
+.logo-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 120rpx;
+  margin-bottom: 80rpx;
+}
+
+.logo {
+  width: 160rpx;
+  height: 160rpx;
+  margin-bottom: 30rpx;
+}
+
+.app-name {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 16rpx;
+}
+
+.app-slogan {
+  font-size: 28rpx;
+  color: #666;
+}
+
+.login-section {
+  padding: 0 20rpx;
+  margin-bottom: 60rpx;
+}
+
+.login-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #4A90D9 0%, #357ABD 100%);
+  color: #fff;
+  border-radius: 44rpx;
+  height: 88rpx;
+  font-size: 32rpx;
+}
+
+.wechat-icon {
+  width: 40rpx;
+  height: 40rpx;
+  margin-right: 16rpx;
+}
+
+.agreement {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  margin-top: 30rpx;
+}
+
+.agreement-label {
+  display: flex;
+  align-items: center;
+}
+
+.agreement-text {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.agreement-link {
+  font-size: 24rpx;
+  color: #4A90D9;
+}
+
+.features-section {
+  display: flex;
+  justify-content: space-around;
+  padding: 40rpx 0;
+  margin-bottom: 40rpx;
+}
+
+.feature-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.feature-icon {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  margin-bottom: 16rpx;
+}
+
+.feature-icon.camera {
+  background: linear-gradient(135deg, #4CAF50 0%, #388E3C 100%);
+}
+
+.feature-icon.trend {
+  background: linear-gradient(135deg, #FF9800 0%, #F57C00 100%);
+}
+
+.feature-icon.category {
+  background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%);
+}
+
+.feature-text {
+  font-size: 24rpx;
+  color: #666;
+}
+
+.tips-section {
+  position: fixed;
+  bottom: 40rpx;
+  left: 0;
+  right: 0;
+  text-align: center;
+}
+
+.tips-text {
+  font-size: 22rpx;
+  color: #999;
+}

@@ -1,0 +1,132 @@
+.container {
+  padding-bottom: 120rpx;
+}
+
+.person-list {
+  
+}
+
+.person-card {
+  display: flex;
+  align-items: center;
+  background-color: #fff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+  border: 2rpx solid transparent;
+}
+
+.person-card.default {
+  border-color: #4A90D9;
+  background-color: #f0f7ff;
+}
+
+.person-avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #4A90D9 0%, #357ABD 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 20rpx;
+}
+
+.person-avatar text {
+  font-size: 32rpx;
+  color: #fff;
+  font-weight: bold;
+}
+
+.person-info {
+  flex: 1;
+}
+
+.person-name {
+  display: flex;
+  align-items: center;
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.default-tag {
+  font-size: 20rpx;
+  color: #fff;
+  background-color: #4A90D9;
+  padding: 4rpx 12rpx;
+  border-radius: 4rpx;
+  margin-left: 12rpx;
+  font-weight: normal;
+}
+
+.person-meta {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 8rpx;
+}
+
+.person-phone {
+  font-size: 24rpx;
+  color: #666;
+  margin-top: 8rpx;
+}
+
+.person-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.action-btn {
+  font-size: 24rpx;
+  color: #4A90D9;
+  padding: 8rpx 16rpx;
+}
+
+.action-btn.delete {
+  color: #f44336;
+}
+
+.empty-state {
+  padding: 100rpx 0;
+  text-align: center;
+}
+
+.empty-icon {
+  width: 200rpx;
+  height: 200rpx;
+  margin-bottom: 30rpx;
+}
+
+.empty-text {
+  color: #333;
+  font-size: 30rpx;
+  display: block;
+}
+
+.empty-desc {
+  color: #999;
+  font-size: 26rpx;
+  margin-top: 16rpx;
+  display: block;
+}
+
+.add-btn {
+  position: fixed;
+  bottom: 40rpx;
+  left: 30rpx;
+  right: 30rpx;
+  height: 88rpx;
+  background: linear-gradient(135deg, #4A90D9 0%, #357ABD 100%);
+  border-radius: 44rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4rpx 20rpx rgba(74, 144, 217, 0.3);
+}
+
+.add-btn text {
+  font-size: 30rpx;
+  color: #fff;
+}

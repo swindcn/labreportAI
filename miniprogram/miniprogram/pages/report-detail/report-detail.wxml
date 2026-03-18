@@ -1,0 +1,98 @@
+<view class="container">
+  <view class="report-header">
+    <view class="header-row">
+      <text class="person-name">{{report.person.name}}</text>
+      <text class="tag {{report.report_type === 'daily' ? 'tag-daily' : 'tag-disease'}}">
+        {{report.report_type === 'daily' ? '日常检查' : '病程检查'}}
+      </text>
+    </view>
+    <view class="header-row">
+      <text class="exam-date">{{report.exam_date}}</text>
+      <text class="exam-org">{{report.exam_org || '未知机构'}}</text>
+    </view>
+  </view>
+
+  <view class="disease-info" wx:if="{{report.report_type === 'disease'}}">
+    <view class="info-item" wx:if="{{report.disease_name}}">
+      <text class="info-label">疾病名称</text>
+      <text class="info-value">{{report.disease_name}}</text>
+    </view>
+    <view class="info-item" wx:if="{{report.hospitalization_date}}">
+      <text class="info-label">住院时间</text>
+      <text class="info-value">{{report.hospitalization_date}}</text>
+    </view>
+    <view class="info-item" wx:if="{{report.disease_stage}}">
+      <text class="info-label">病程阶段</text>
+      <text class="info-value">{{report.disease_stage}}</text>
+    </view>
+  </view>
+
+  <view class="summary-card">
+    <view class="summary-item">
+      <text class="summary-value">{{totalIndicators}}</text>
+      <text class="summary-label">检测项目</text>
+    </view>
+    <view class="summary-item">
+      <text class="summary-value abnormal">{{abnormalCount}}</text>
+      <text class="summary-label">异常项目</text>
+    </view>
+    <view class="summary-item">
+      <text class="summary-value normal">{{normalCount}}</text>
+      <text class="summary-label">正常项目</text>
+    </view>
+  </view>
+
+  <view class="report-images" wx:if="{{reportImages.length > 0}}">
+    <view class="section-title">报告图片</view>
+    <scroll-view scroll-x class="image-scroll">
+      <view class="image-list">
+        <image wx:for="{{reportImages}}" wx:key="index" src="{{item}}" mode="aspectFill" bindtap="previewImage" data-url="{{item}}"></image>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="indicators-section">
+    <view class="section-header">
+      <text class="section-title">检测指标</text>
+      <text class="filter-btn" bindtap="filterIndicators">{{filterText}}</text>
+    </view>
+
+    <view class="category-group" wx:for="{{groupedIndicators}}" wx:key="category_id">
+      <view class="category-header">
+        <text class="category-name">{{item.category_name}}</text>
+        <text class="category-count">{{item.indicators.length}}项</text>
+      </view>
+      <view class="indicator-list">
+        <view class="indicator-item" wx:for="{{item.indicators}}" wx:for-item="ind" wx:key="id" bindtap="goToTrend" data-name="{{ind.indicator_name}}">
+          <view class="indicator-main">
+            <view class="indicator-info">
+              <text class="indicator-name">{{ind.indicator_name}}</text>
+              <text class="indicator-abbr" wx:if="{{ind.indicator_abbr}}">({{ind.indicator_abbr}})</text>
+            </view>
+            <view class="indicator-value-wrap">
+              <text class="indicator-value {{ind.is_abnormal ? 'abnormal' : ''}}">{{ind.indicator_value}}</text>
+              <text class="indicator-unit">{{ind.indicator_unit}}</text>
+            </view>
+          </view>
+          <view class="indicator-meta">
+            <text class="ref-range">参考范围：{{ind.ref_range_text || '未设置'}}</text>
+            <text class="status-tag {{ind.status === 'high' ? 'tag-high' : ind.status === 'low' ? 'tag-low' : 'tag-normal'}}">
+              {{ind.status === 'high' ? '偏高↑' : ind.status === 'low' ? '偏低↓' : '正常'}}
+            </text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="remark-section" wx:if="{{report.remark}}">
+    <view class="section-title">备注</view>
+    <text class="remark-text">{{report.remark}}</text>
+  </view>
+
+  <view class="bottom-actions">
+    <button class="action-btn edit" bindtap="editReport">编辑</button>
+    <button class="action-btn delete" bindtap="deleteReport">删除</button>
+    <button class="action-btn export" bindtap="exportReport">导出</button>
+  </view>
+</view>

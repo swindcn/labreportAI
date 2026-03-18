@@ -1,0 +1,131 @@
+<view class="container">
+  <view class="upload-section">
+    <view class="upload-title">上传检测报告</view>
+    <view class="upload-desc">支持拍照上传或从相册选择</view>
+    
+    <view class="upload-options">
+      <view class="upload-btn camera" bindtap="takePhoto">
+        <view class="upload-icon"></view>
+        <text>拍照上传</text>
+      </view>
+      <view class="upload-btn album" bindtap="chooseFromAlbum">
+        <view class="upload-icon"></view>
+        <text>相册选择</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="preview-section" wx:if="{{images.length > 0}}">
+    <view class="section-title">已选择图片</view>
+    <view class="image-list">
+      <view class="image-item" wx:for="{{images}}" wx:key="index">
+        <image src="{{item}}" mode="aspectFill" bindtap="previewImage" data-url="{{item}}"></image>
+        <view class="remove-btn" bindtap="removeImage" data-index="{{index}}">×</view>
+      </view>
+      <view class="image-item add-btn" bindtap="addMoreImages" wx:if="{{images.length < 9}}">
+        <text>+</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="form-section" wx:if="{{showForm}}">
+    <view class="section-title">报告信息</view>
+    
+    <view class="form-card">
+      <picker mode="date" value="{{examDate}}" bindchange="onDateChange">
+        <view class="form-item">
+          <text class="form-label">检测日期</text>
+          <view class="form-picker">
+            <text>{{examDate || '请选择'}}</text>
+            <text class="arrow">></text>
+          </view>
+        </view>
+      </picker>
+
+      <view class="form-item">
+        <text class="form-label">检测机构</text>
+        <input class="form-input" placeholder="请输入检测机构" value="{{examOrg}}" bindinput="onOrgInput" />
+      </view>
+
+      <view class="form-item">
+        <text class="form-label">报告类型</text>
+        <picker mode="selector" range="{{reportTypes}}" range-key="label" value="{{reportTypeIndex}}" bindchange="onTypeChange">
+          <view class="form-picker">
+            <text>{{reportTypes[reportTypeIndex].label}}</text>
+            <text class="arrow">></text>
+          </view>
+        </picker>
+      </view>
+    </view>
+
+    <view class="form-card" wx:if="{{reportType === 'disease'}}">
+      <view class="form-item">
+        <text class="form-label">疾病名称</text>
+        <input class="form-input" placeholder="请输入疾病名称" value="{{diseaseName}}" bindinput="onDiseaseInput" />
+      </view>
+      <picker mode="date" value="{{hospitalizationDate}}" bindchange="onHospitalizationDateChange">
+        <view class="form-item">
+          <text class="form-label">住院时间</text>
+          <view class="form-picker">
+            <text>{{hospitalizationDate || '请选择'}}</text>
+            <text class="arrow">></text>
+          </view>
+        </view>
+      </picker>
+      <view class="form-item">
+        <text class="form-label">病程阶段</text>
+        <input class="form-input" placeholder="如：入院第3天" value="{{diseaseStage}}" bindinput="onStageInput" />
+      </view>
+    </view>
+
+    <view class="ocr-section" wx:if="{{ocrStatus === 'processing'}}">
+      <view class="ocr-loading">
+        <text>正在识别报告内容...</text>
+      </view>
+    </view>
+
+    <view class="ocr-result" wx:if="{{ocrStatus === 'success' && indicators.length > 0}}">
+      <view class="section-title">识别结果（可编辑）</view>
+      <view class="indicator-list">
+        <view class="indicator-card" wx:for="{{indicators}}" wx:key="index">
+          <view class="indicator-header">
+            <input class="indicator-name-input" value="{{item.indicator_name}}" bindinput="onIndicatorNameInput" data-index="{{index}}" />
+            <text class="tag {{item.status === 'high' ? 'tag-high' : item.status === 'low' ? 'tag-low' : 'tag-normal'}}">
+              {{item.status === 'high' ? '偏高' : item.status === 'low' ? '偏低' : '正常'}}
+            </text>
+          </view>
+          <view class="indicator-body">
+            <view class="indicator-row">
+              <text class="label">检测值：</text>
+              <input class="value-input" type="digit" value="{{item.indicator_value}}" bindinput="onIndicatorValueInput" data-index="{{index}}" />
+              <input class="unit-input" value="{{item.indicator_unit}}" bindinput="onIndicatorUnitInput" data-index="{{index}}" placeholder="单位" />
+            </view>
+            <view class="indicator-row">
+              <text class="label">参考范围：</text>
+              <input class="ref-input" type="digit" value="{{item.ref_min}}" bindinput="onRefMinInput" data-index="{{index}}" placeholder="最小" />
+              <text>-</text>
+              <input class="ref-input" type="digit" value="{{item.ref_max}}" bindinput="onRefMaxInput" data-index="{{index}}" placeholder="最大" />
+            </view>
+            <view class="indicator-row category-row">
+              <text class="label">分类：</text>
+              <text class="category-badge">{{item.category_name || '未分类'}}</text>
+            </view>
+          </view>
+          <view class="indicator-actions">
+            <text class="action-btn delete" bindtap="deleteIndicator" data-index="{{index}}">删除</text>
+          </view>
+        </view>
+      </view>
+      <button class="btn-secondary" bindtap="addIndicator">+ 手动添加指标</button>
+    </view>
+
+    <view class="manual-add" wx:if="{{ocrStatus !== 'processing' && indicators.length === 0}}">
+      <button class="btn-secondary" bindtap="addIndicator">+ 手动添加指标</button>
+    </view>
+  </view>
+
+  <view class="bottom-actions" wx:if="{{images.length > 0}}">
+    <button class="btn-secondary" bindtap="resetForm">重置</button>
+    <button class="btn-primary" bindtap="submitReport" disabled="{{submitting}}">{{submitting ? '提交中...' : '保存报告'}}</button>
+  </view>
+</view>

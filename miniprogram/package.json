@@ -1,0 +1,12 @@
+{
+  "name": "kangjian-miniprogram",
+  "version": "1.0.0",
+  "description": "康检健康检测指标管理小程序",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {}
+}

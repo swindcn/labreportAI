@@ -1,0 +1,111 @@
+<view class="container">
+  <view class="search-bar">
+    <input class="search-input" placeholder="搜索指标名称" value="{{keyword}}" bindinput="onSearchInput" bindconfirm="searchIndicator" />
+    <button class="search-btn" bindtap="searchIndicator">搜索</button>
+  </view>
+
+  <view class="filter-row">
+    <picker mode="selector" range="{{persons}}" range-key="name" value="{{personIndex}}" bindchange="onPersonChange">
+      <view class="filter-item">
+        <text>{{persons[personIndex].name || '全部受检人'}}</text>
+        <text class="arrow">▼</text>
+      </view>
+    </picker>
+    <picker mode="selector" range="{{categories}}" range-key="category_name" value="{{categoryIndex}}" bindchange="onCategoryChange">
+      <view class="filter-item">
+        <text>{{categories[categoryIndex].category_name || '全部分类'}}</text>
+        <text class="arrow">▼</text>
+      </view>
+    </picker>
+  </view>
+
+  <view class="indicator-selector" wx:if="{{indicatorList.length > 0}}">
+    <scroll-view scroll-x class="indicator-scroll">
+      <view class="indicator-chips">
+        <view class="chip {{currentIndicator && currentIndicator.indicator_name === item.indicator_name ? 'active' : ''}}" 
+              wx:for="{{indicatorList}}" wx:key="id" bindtap="selectIndicator" data-item="{{item}}">
+          {{item.indicator_name}}
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="chart-section" wx:if="{{currentIndicator && trendData.length > 0}}">
+    <view class="chart-header">
+      <text class="indicator-title">{{currentIndicator.indicator_name}}</text>
+      <text class="indicator-unit" wx:if="{{currentIndicator.indicator_unit}}">单位：{{currentIndicator.indicator_unit}}</text>
+    </view>
+    
+    <view class="chart-container">
+      <canvas canvas-id="trendChart" id="trendChart" class="trend-chart" bindtouchstart="onChartTouchStart" bindtouchmove="onChartTouchMove"></canvas>
+    </view>
+    
+    <view class="chart-legend">
+      <view class="legend-item">
+        <view class="legend-dot normal"></view>
+        <text>正常范围</text>
+      </view>
+      <view class="legend-item">
+        <view class="legend-dot value"></view>
+        <text>检测值</text>
+      </view>
+      <view class="legend-item" wx:if="{{hasAbnormal}}">
+        <view class="legend-dot abnormal"></view>
+        <text>异常值</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="trend-summary" wx:if="{{currentIndicator && trendData.length > 0}}">
+    <view class="summary-card">
+      <view class="summary-item">
+        <text class="summary-label">最近检测</text>
+        <text class="summary-value">{{latestValue}}</text>
+      </view>
+      <view class="summary-item">
+        <text class="summary-label">参考范围</text>
+        <text class="summary-value">{{refRange}}</text>
+      </view>
+      <view class="summary-item">
+        <text class="summary-label">检测次数</text>
+        <text class="summary-value">{{trendData.length}}次</text>
+      </view>
+      <view class="summary-item">
+        <text class="summary-label">变化趋势</text>
+        <text class="summary-value {{trendDirection}}">{{trendText}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="history-section" wx:if="{{currentIndicator && trendData.length > 0}}">
+    <view class="section-title">历史记录</view>
+    <view class="history-list">
+      <view class="history-item" wx:for="{{trendData}}" wx:key="id" bindtap="goToReport" data-id="{{item.report.id}}">
+        <view class="history-date">{{item.exam_date}}</view>
+        <view class="history-value">
+          <text class="value {{item.is_abnormal ? 'abnormal' : ''}}">{{item.indicator_value}}</text>
+          <text class="unit">{{item.indicator_unit}}</text>
+        </view>
+        <view class="history-status">
+          <text class="tag {{item.status === 'high' ? 'tag-high' : item.status === 'low' ? 'tag-low' : 'tag-normal'}}">
+            {{item.status === 'high' ? '偏高' : item.status === 'low' ? '偏低' : '正常'}}
+          </text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:if="{{!currentIndicator && !loading}}">
+    <image class="empty-icon" src="/assets/icons/empty.png"></image>
+    <text class="empty-text">请搜索并选择要查看的指标</text>
+  </view>
+
+  <view class="empty-state" wx:if="{{currentIndicator && trendData.length === 0 && !loading}}">
+    <image class="empty-icon" src="/assets/icons/empty.png"></image>
+    <text class="empty-text">暂无该指标的历史数据</text>
+  </view>
+
+  <view class="loading" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+</view>

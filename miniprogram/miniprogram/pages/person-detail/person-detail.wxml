@@ -1,0 +1,57 @@
+<view class="container">
+  <view class="form-card">
+    <view class="form-item">
+      <text class="form-label required">姓名</text>
+      <input class="form-input" placeholder="请输入姓名" value="{{name}}" bindinput="onNameInput" />
+    </view>
+    
+    <view class="form-item">
+      <text class="form-label">性别</text>
+      <picker mode="selector" range="{{genderOptions}}" range-key="label" value="{{genderIndex}}" bindchange="onGenderChange">
+        <view class="form-picker">
+          <text>{{genderOptions[genderIndex].label}}</text>
+          <text class="arrow">></text>
+        </view>
+      </picker>
+    </view>
+    
+    <view class="form-item">
+      <text class="form-label">出生日期</text>
+      <picker mode="date" value="{{birthDate}}" bindchange="onBirthDateChange">
+        <view class="form-picker">
+          <text>{{birthDate || '请选择'}}</text>
+          <text class="arrow">></text>
+        </view>
+      </picker>
+    </view>
+    
+    <view class="form-item">
+      <text class="form-label">身份证号</text>
+      <input class="form-input" placeholder="请输入身份证号" value="{{idCard}}" bindinput="onIdCardInput" maxlength="18" />
+    </view>
+    
+    <view class="form-item">
+      <text class="form-label">联系电话</text>
+      <input class="form-input" type="number" placeholder="请输入联系电话" value="{{phone}}" bindinput="onPhoneInput" maxlength="11" />
+    </view>
+    
+    <view class="form-item">
+      <text class="form-label">与您的关系</text>
+      <picker mode="selector" range="{{relationOptions}}" range-key="label" value="{{relationIndex}}" bindchange="onRelationChange">
+        <view class="form-picker">
+          <text>{{relationOptions[relationIndex].label}}</text>
+          <text class="arrow">></text>
+        </view>
+      </picker>
+    </view>
+    
+    <view class="form-item switch-item">
+      <text class="form-label">设为默认受检人</text>
+      <switch checked="{{isDefault}}" bindchange="onDefaultChange" color="#4A90D9" />
+    </view>
+  </view>
+  
+  <view class="submit-section">
+    <button class="submit-btn" bindtap="submit" disabled="{{submitting}}">{{submitting ? '保存中...' : '保存'}}</button>
+  </view>
+</view>

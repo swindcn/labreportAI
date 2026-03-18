@@ -1,0 +1,98 @@
+<view class="container">
+  <view class="header">
+    <view class="user-info" bindtap="switchPerson">
+      <image class="avatar" src="{{currentPerson.avatarUrl || '/assets/icons/default-avatar.png'}}" mode="aspectFill"></image>
+      <view class="user-text">
+        <text class="name">{{currentPerson.name || '请选择受检人'}}</text>
+        <text class="relation" wx:if="{{currentPerson.relationship}}">{{relationshipText}}</text>
+      </view>
+      <image class="arrow" src="/assets/icons/arrow-right.png"></image>
+    </view>
+  </view>
+
+  <view class="quick-actions">
+    <view class="action-item" bindtap="goToUpload">
+      <view class="action-icon upload-icon"></view>
+      <text class="action-text">上传报告</text>
+    </view>
+    <view class="action-item" bindtap="goToReports">
+      <view class="action-icon report-icon"></view>
+      <text class="action-text">历史报告</text>
+    </view>
+    <view class="action-item" bindtap="goToTrend">
+      <view class="action-icon trend-icon"></view>
+      <text class="action-text">趋势分析</text>
+    </view>
+    <view class="action-item" bindtap="goToPersons">
+      <view class="action-icon person-icon"></view>
+      <text class="action-text">受检人管理</text>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">异常指标提醒</text>
+      <text class="section-more" bindtap="goToAbnormal">查看全部</text>
+    </view>
+    <view class="card" wx:if="{{abnormalIndicators.length > 0}}">
+      <view class="abnormal-list">
+        <view class="abnormal-item" wx:for="{{abnormalIndicators}}" wx:key="id" bindtap="goToIndicatorDetail" data-id="{{item.id}}">
+          <view class="abnormal-info">
+            <text class="abnormal-name">{{item.indicator_name}}</text>
+            <text class="abnormal-category">{{item.category.category_name}}</text>
+          </view>
+          <view class="abnormal-value">
+            <text class="value {{item.status === 'high' ? 'text-danger' : 'text-warning'}}">{{item.indicator_value}} {{item.indicator_unit}}</text>
+            <text class="status {{item.status === 'high' ? 'tag-high' : 'tag-low'}}">{{item.status === 'high' ? '偏高' : '偏低'}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view class="empty-state" wx:else>
+      <image class="empty-icon" src="/assets/icons/empty.png"></image>
+      <text class="empty-text">暂无异常指标</text>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">最近报告</text>
+      <text class="section-more" bindtap="goToReports">查看全部</text>
+    </view>
+    <view class="card" wx:if="{{recentReports.length > 0}}">
+      <view class="report-list">
+        <view class="report-item" wx:for="{{recentReports}}" wx:key="id" bindtap="goToReportDetail" data-id="{{item.id}}">
+          <view class="report-info">
+            <view class="report-date">{{item.exam_date}}</view>
+            <view class="report-org">{{item.exam_org || '未知机构'}}</view>
+          </view>
+          <view class="report-meta">
+            <text class="tag {{item.report_type === 'daily' ? 'tag-daily' : 'tag-disease'}}">{{item.report_type === 'daily' ? '日常' : '病程'}}</text>
+            <text class="indicator-count">{{item.indicators.length}}项指标</text>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view class="empty-state" wx:else>
+      <image class="empty-icon" src="/assets/icons/empty.png"></image>
+      <text class="empty-text">暂无报告记录</text>
+      <button class="btn-primary mt-20" bindtap="goToUpload">上传第一份报告</button>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">指标分类</text>
+    </view>
+    <view class="category-grid">
+      <view class="category-item" wx:for="{{categories}}" wx:key="id" bindtap="goToCategory" data-id="{{item.id}}">
+        <view class="category-icon" style="background-color: {{item.color || '#4A90D9'}}"></view>
+        <text class="category-name">{{item.category_name}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="tips-card">
+    <text class="tips-text">本工具仅用于指标记录，医疗建议请咨询专业医生</text>
+  </view>
+</view>

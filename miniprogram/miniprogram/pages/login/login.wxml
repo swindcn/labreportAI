@@ -1,0 +1,45 @@
+<view class="container">
+  <view class="logo-section">
+    <image class="logo" src="/assets/icons/logo.png" mode="aspectFit"></image>
+    <text class="app-name">康检</text>
+    <text class="app-slogan">健康检测指标智能管理</text>
+  </view>
+
+  <view class="login-section">
+    <button class="login-btn" open-type="getUserInfo" bindgetuserinfo="onGetUserInfo">
+      <image class="wechat-icon" src="/assets/icons/wechat.png"></image>
+      <text>微信快捷登录</text>
+    </button>
+    
+    <view class="agreement">
+      <checkbox-group bindchange="onAgreementChange">
+        <label class="agreement-label">
+          <checkbox value="agreed" checked="{{agreed}}" color="#4A90D9" />
+          <text class="agreement-text">登录即表示同意</text>
+        </label>
+      </checkbox-group>
+      <text class="agreement-link" bindtap="showUserAgreement">《用户协议》</text>
+      <text class="agreement-text">和</text>
+      <text class="agreement-link" bindtap="showPrivacyPolicy">《隐私政策》</text>
+    </view>
+  </view>
+
+  <view class="features-section">
+    <view class="feature-item">
+      <view class="feature-icon camera"></view>
+      <text class="feature-text">拍照识别报告</text>
+    </view>
+    <view class="feature-item">
+      <view class="feature-icon trend"></view>
+      <text class="feature-text">指标趋势分析</text>
+    </view>
+    <view class="feature-item">
+      <view class="feature-icon category"></view>
+      <text class="feature-text">智能分类管理</text>
+    </view>
+  </view>
+
+  <view class="tips-section">
+    <text class="tips-text">本工具仅用于指标记录，医疗建议请咨询专业医生</text>
+  </view>
+</view>
